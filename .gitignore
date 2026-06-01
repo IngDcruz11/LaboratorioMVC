@@ -1,0 +1,7 @@
+# Archivos de compilación y temporales
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.db 

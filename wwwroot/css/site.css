@@ -1,0 +1,178 @@
+/* --- ESTILO SUPER-MODERNO Y ANIMADO --- */
+:root {
+    --primary-gradient: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+    --accent-vibrant: linear-gradient(135deg, #22d3ee 0%, #38bdf8 50%, #818cf8 100%);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: 'Poppins', 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+.super-hero-container {
+    padding-top: 60px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Efecto Glassmorphism */
+.glass-morph {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 60px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Título con Degradado Animado */
+.gradient-text {
+    background: var(--accent-vibrant);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 4s ease infinite;
+    font-weight: 900;
+}
+
+/* Animación de Título Pulsante */
+.pulse-effect {
+    animation: pulse 2s infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Estilo de la Tarjeta de Perfil */
+.developer-profile-card {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.animated-github-btn {
+    position: relative;
+    display: inline-flex;
+    padding: 12px 30px;
+    border-radius: 30px;
+    color: #0f172a;
+    text-decoration: none;
+    font-weight: 700;
+    overflow: hidden;
+    transition: color 0.4s;
+}
+
+    .animated-github-btn .liquid-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--accent-vibrant);
+        background-size: 300%;
+        animation: gradientShift 6s infinite;
+        z-index: 1;
+    }
+
+    .animated-github-btn span {
+        z-index: 2;
+        position: relative;
+    }
+
+    .animated-github-btn:hover {
+        color: #fff;
+        transform: translateY(-3px);
+    }
+
+/* Indicadores de Estado y Animaciones de Gauges */
+.status-indicators {
+    display: flex;
+    gap: 20px;
+}
+
+.status-card {
+    text-align: center;
+    flex: 1;
+}
+
+.status-gauge {
+    height: 10px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+    .status-gauge::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        border-radius: 5px;
+    }
+
+.gauge-cpu::after {
+    background: #22d3ee;
+    width: 45%;
+    animation: gaugePulse 1s infinite alternate;
+}
+
+.gauge-ram::after {
+    background: #818cf8;
+    width: 65%;
+    animation: gaugePulse 1.2s infinite alternate-reverse;
+}
+
+@keyframes gaugePulse {
+    0% {
+        opacity: 0.7;
+        transform: scaleX(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+/* Logs con efecto de 'Typewriter' (Máquina de Escribir) */
+.log-card {
+    flex: 2;
+    text-align: left;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+    font-family: monospace;
+}
